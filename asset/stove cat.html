@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stove Catalogue - Praveen Entreprises</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent-red: #e63946;
+            --accent-green: #2a9d8f;
+            --text-light: #f1f1f1;
+            --text-muted: #a0a0a0;
+            --border-color: #2c2c2c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #0a0a0a;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--accent-red);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-red);
+        }
+
+        /* Hero Banner */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(180deg, #181818 0%, var(--bg-color) 100%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filter Section */
+        .catalogue-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-red);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background-color: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--accent-red);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge.green {
+            background-color: var(--accent-green);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Specs Table */
+        .specs-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.8rem;
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            padding: 0.3rem 0;
+            color: #ccc;
+        }
+
+        .specs-list li span:first-child {
+            color: var(--text-muted);
+        }
+
+        .card-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 5%;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-red);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">Praveen <span>Entreprises</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about-us.html">About Us</a>
+            <a href="catalogue.html" class="active">Stove Catalogue</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>High-Efficiency Stove Catalogue</h1>
+        <p>Explore our range of commercial and domestic green technology stoves engineered for up to 60% fuel savings and near zero-smoke operation.</p>
+    </section>
+
+    <!-- Main Catalogue Content -->
+    <main class="catalogue-container">
+        <div class="grid">
+
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="badge">Commercial</span>
+                    [ Ultimate Biomass Rocket Stove Image ]
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Ultimate Biomass Rocket Stove</h2>
+                    <p class="product-desc">Heavy-duty stove built specifically for large-scale cooking, commercial kitchens, canteens, and catering operations.</p>
+                    
+                    <ul class="specs-list">
+                        <li><span>Fuel Savings:</span> <span>Up to 60%</span></li>
+                        <li><span>Fuel Types:</span> <span>Wood chips, Pellets, Small logs</span></li>
+                        <li><span>Body Material:</span> <span>Heavy Cast Iron & Steel</span></li>
+                        <li><span>Smoke Output:</span> <span>Near-Zero Emissions</span></li>
+                        <li><span>Target Use:</span> <span>Catering, Canteens, Messes</span></li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <a href="tel:+918072940144" class="btn btn-primary">Call to Order</a>
+                        <a href="https://wa.me/918072940144?text=Hi,%20I%20am%20interested%20in%20the%20Ultimate%20Biomass%20Rocket%20Stove" class="btn btn-whatsapp" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="badge green">Domestic / Multi-Fuel</span>
+                    [ Portable Household Stove Image ]
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Portable Household Oil & Biomass Stove</h2>
+                    <p class="product-desc">Compact, highly portable design optimized for household cooking, delivering maximum heat output with minimal smoke.</p>
+                    
+                    <ul class="specs-list">
+                        <li><span>Fuel Savings:</span> <span>50% - 60%</span></li>
+                        <li><span>Fuel Types:</span> <span>Biomass Pellets, Waste Oil</span></li>
+                        <li><span>Weight:</span> <span>Lightweight & Portable</span></li>
+                        <li><span>Ideal For:</span> <span>Homes, Outdoor & Emergency Use</span></li>
+                        <li><span>Maintenance:</span> <span>Ultra Low Maintenance</span></li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <a href="tel:+918072940144" class="btn btn-primary">Call to Order</a>
+                        <a href="https://wa.me/918072940144?text=Hi,%20I%20am%20interested%20in%20the%20Portable%20Household%20Stove" class="btn btn-whatsapp" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="badge">Industrial / Heavy Duty</span>
+                    [ Dual Burner Commercial Cookstove Image ]
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Dual Burner Commercial Cookstove</h2>
+                    <p class="product-desc">High-volume dual-burner configuration featuring independent airflow controls for ultimate operational flexibility.</p>
+                    
+                    <ul class="specs-list">
+                        <li><span>Burners:</span> <span>Dual Independent Control</span></li>
+                        <li><span>Fuel Efficiency:</span> <span>Optimized Combustion</span></li>
+                        <li><span>Build Quality:</span> <span>Industrial Cast-Iron Top</span></li>
+                        <li><span>Vessel Capacity:</span> <span>Supports Heavy Vessels</span></li>
+                        <li><span>Target Use:</span> <span>Hotels, Large Messes, Factories</span></li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <a href="tel:+918072940144" class="btn btn-primary">Call to Order</a>
+                        <a href="https://wa.me/918072940144?text=Hi,%20I%20am%20interested%20in%20the%20Dual%20Burner%20Commercial%20Cookstove" class="btn btn-whatsapp" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Praveen Entreprises. All Rights Reserved.</p>
+        <p>Tamil Nadu, India | Contact: <a href="mailto:info@praveenentreprises.com">info@praveenentreprises.com</a> | +91 80729 40144</p>
+    </footer>
+
+</body>
+</html>

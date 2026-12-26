@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPCT TRUST | Professional Solutions</title>
+  <style>
+    /* CSS Reset & Variables */
+    :root {
+      --primary-color: #1e293b;
+      --accent-color: #eab308; /* Bright yellow/gold accent */
+      --accent-hover: #ca8a04; /* Darker yellow for hover states */
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --border-color: #e2e8f0;
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    /* Container Utility */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .navbar {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent-color);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Photo Carousel Styles (Positioned at Top) */
+    .carousel-section {
+      padding: 40px 0 20px;
+    }
+
+    .carousel-container {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s ease-in-out;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 450px;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px 24px 20px;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
+      color: var(--white);
+    }
+
+    .carousel-caption h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .carousel-caption p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Carousel Navigation Buttons */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.8);
+      color: var(--primary-color);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, transform 0.2s;
+      z-index: 10;
+    }
+
+    .carousel-btn:hover {
+      background-color: var(--accent-color);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .carousel-btn.prev {
+      left: 16px;
+    }
+
+    .carousel-btn.next {
+      right: 16px;
+    }
+
+    /* Carousel Indicators */
+    .carousel-dots {
+      position: absolute;
+      bottom: 16px;
+      right: 24px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .dot.active {
+      background-color: var(--accent-color);
+      transform: scale(1.2);
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--white);
+      padding: 60px 0 80px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: #fef9c3;
+      color: #854d0e;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-color);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-dark);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-light);
+    }
+
+    /* Features Section */
+    .services {
+      padding: 60px 0 80px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--white);
+      padding: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background-color: #fef9c3;
+      color: #854d0e;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: var(--primary-color);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Callout */
+    .cta-section {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 60px 0;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: #94a3b8;
+      margin-bottom: 28px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--border-color);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-buttons {
+        flex-direction: column;
+      }
+      .carousel-slide {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">PPCT TRUST<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#get-started" class="btn btn-primary" style="padding: 8px 16px;">Get Started</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Photo Carousel Section (Moved Up) -->
+  <section class="carousel-section">
+    <div class="container">
+      <div class="carousel-container">
+        <!-- Navigation Buttons -->
+        <button class="carousel-btn prev" id="prevBtn">&#10094;</button>
+        <button class="carousel-btn next" id="nextBtn">&#10095;</button>
+
+        <!-- Image Track -->
+        <div class="carousel-track" id="track">
+          <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Modern Office">
+            <div class="carousel-caption">
+              <h3>State-of-the-art Facilities</h3>
+              <p>Designed for collaboration, innovation, and strategic thinking.</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Team Collaboration">
+            <div class="carousel-caption">
+              <h3>Expert Engineering Teams</h3>
+              <p>Our specialists build tailored digital solutions for your enterprise.</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80" alt="Global Cloud Network">
+            <div class="carousel-caption">
+              <h3>Cloud Infrastructure</h3>
+              <p>Scalable, reliable, and secure cloud environments tailored to your needs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicators -->
+        <div class="carousel-dots" id="dotsContainer">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-tag">Next-Gen Business Solutions</span>
+      <h1>Empowering Your Digital Transformation</h1>
+      <p>We deliver tailored engineering and strategic consulting services designed to scale your operations and drive measurable results.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Schedule Consultation</a>
+        <a href="#services" class="btn btn-secondary">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Core Capabilities</h2>
+        <p>Comprehensive solutions tailored to meet modern enterprise demands.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Strategic Consulting</h3>
+          <p>Identify growth opportunities, optimize workflows, and execute high-impact strategic initiatives.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Custom Development</h3>
+          <p>Robust, enterprise-grade web applications built with a focus on performance, security, and scalability.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Cloud Infrastructure</h3>
+          <p>Modernize your IT architecture with secure, scalable, and cost-optimized cloud solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner Section -->
+  <div class="container" id="contact">
+    <section class="cta-section">
+      <h2>Ready to elevate your business?</h2>
+      <p>Contact our team today to discuss your vision and custom requirements.</p>
+      <a href="#" class="btn btn-primary">Get in Touch</a>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 PPCT TRUST. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Carousel JavaScript Logic -->
+  <script>
+    const track = document.getElementById('track');
+    const slides = Array.from(track.children);
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const dots = Array.from(dotsContainer.children);
+
+    let currentIndex = 0;
+
+    function updateCarousel(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+
+      currentIndex = index;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      // Update active dot
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
+    prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
+
+    dotsContainer.addEventListener('click', (e) => {
+      if (e.target.classList.contains('dot')) {
+        const index = parseInt(e.target.dataset.index);
+        updateCarousel(index);
+      }
+    });
+
+    // Optional Auto-play every 5 seconds
+    setInterval(() => {
+      updateCarousel(currentIndex + 1);
+    }, 5000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+.fa-pen-to-square:before,
+.fa-edit:before {
+  content: "\f044";
+}
