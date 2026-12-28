@@ -1,402 +1,609 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Praveen Entreprises | Eco-Friendly Stoves</title>
-    <meta name="description" content="Explore energy-efficient biomass and rocket stoves from Praveen Entreprises, Chennai. Contact us for product details and orders.">
-    <meta name="theme-color" content="#14532d">
-    <!-- Font Awesome for Social Icons & Page Elements -->
-    <link rel="stylesheet" href="asset/sst.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Explore energy-efficient biomass and rocket stoves from Praveen Entreprises. Contact us for product details and orders.">
+  <title>Praveen Entreprises | Eco-Friendly Stoves</title>
 
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+  <style>
+    :root {
+      --green: #14532d;
+      --green-dark: #0d3b20;
+      --whatsapp: #25d366;
+      --red: #c92f32;
+      --ink: #17212b;
+      --muted: #5b6570;
+      --page: #f5f7f8;
+      --card: #ffffff;
+      --radius: 16px;
+      --shadow: 0 8px 26px rgba(15, 23, 42, .08);
+    }
 
+    * { box-sizing: border-box; }
+    html { width: 100%; max-width: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+    img { display: block; max-width: 100%; }
+    a { -webkit-tap-highlight-color: transparent; }
 
+    .site-shell {
+      width: min(1180px, 100%);
+      margin-inline: auto;
+      padding-inline: clamp(14px, 3vw, 28px);
+    }
 
-    <style>
-      /* Responsive homepage hero banner */
+    /* Announcement ticker */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--red);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .ticker {
+      display: flex;
+      width: max-content;
+      min-height: 38px;
+      align-items: center;
+      animation: ticker-scroll 24s linear infinite;
+    }
+    .ticker__item {
+      flex: 0 0 auto;
+      padding: 7px 28px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker { animation: none; }
+    }
+
+    /* Header */
+    .main-header {
+      background: var(--green);
+      color: #fff;
+    }
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 12px;
+    }
+    .logo-img {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px;
+    }
+    .logo-container h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(19px, 2.5vw, 28px);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .social-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .social-icons a {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #fff;
+      text-decoration: none;
+      font-size: 17px;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .social-icons a:hover {
+      background: rgba(255,255,255,.16);
+      transform: translateY(-2px);
+    }
+
+    /* Hero banner */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      min-height: 220px;
+      max-height: 470px;
+      overflow: hidden;
+      background: #26352b;
+    }
+    .hero-banner > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: clamp(18px, 4vw, 42px);
+      color: #fff;
+      background: linear-gradient(transparent, rgba(0,0,0,.82));
+    }
+    .hero-caption h2 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 3.4vw, 38px);
+      line-height: 1.15;
+    }
+    .hero-caption p {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(13px, 1.6vw, 18px);
+    }
+
+    /* Catalogue */
+    .catalog-section { padding-block: clamp(34px, 6vw, 68px); }
+    .catalog-header {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+    .catalog-header h2 {
+      margin: 0 0 12px;
+      color: #111827;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(27px, 4.5vw, 46px);
+      line-height: 1.12;
+      overflow-wrap: anywhere;
+    }
+    .catalog-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 19px);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid #e1e7eb;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .product-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #eef1f2;
+    }
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+    }
+    .badge {
+      position: absolute;
+      z-index: 1;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      background: var(--red);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .product-details {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      padding: clamp(17px, 2vw, 24px);
+    }
+    .product-title {
+      margin: 0 0 8px;
+      color: #17212b;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(21px, 2.2vw, 29px);
+      line-height: 1.18;
+      overflow-wrap: anywhere;
+    }
+    .product-details h4 {
+      margin: 0 0 5px;
+      font-size: 17px;
+    }
+    .product-description {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .feature-list {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      color: #39434d;
+      font-size: 15px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      overflow-wrap: anywhere;
+    }
+    .feature-list i {
+      flex: 0 0 auto;
+      margin-top: 5px;
+      color: #168447;
+    }
+    .order-button {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: auto;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--whatsapp);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 3px 8px rgba(0,0,0,.13);
+      transition: filter .2s ease, transform .2s ease;
+    }
+    .order-button:hover { filter: brightness(.96); transform: translateY(-1px); }
+    .order-button i { font-size: 21px; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .price {
+      color: var(--red);
+      font-size: clamp(21px, 2.2vw, 27px);
+      font-weight: 800;
+    }
+    .btn-inquire {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Contact/footer */
+    .contact-strip {
+      padding: 30px 16px;
+      background: var(--green-dark);
+      color: #fff;
+      text-align: center;
+    }
+    .contact-strip h2 { margin: 0 0 8px; font-size: 24px; }
+    .contact-strip p { margin: 5px 0; overflow-wrap: anywhere; }
+    .contact-strip a { color: #fff; }
+    .copyright {
+      padding: 13px;
+      background: #092b18;
+      color: #dce9df;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      z-index: 20;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #fff;
+      font-size: 30px;
+      text-decoration: none;
+      box-shadow: 0 5px 18px rgba(0,0,0,.25);
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-banner { aspect-ratio: 16 / 7; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .site-shell { padding-inline: 14px; }
+      .header-inner {
+        min-height: 70px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding-block: 10px;
+      }
+      .logo-img { width: 46px; height: 46px; flex-basis: 46px; }
+      .logo-container h1 { font-size: 20px; }
+      .social-icons { width: 100%; justify-content: center; gap: 12px; }
+      .social-icons a { width: 32px; height: 32px; font-size: 16px; }
+      .ticker__item { font-size: 12px; padding-inline: 18px; }
       .hero-banner {
-        position: relative;
-        width: 100%;
-        max-width: 100%;
-        height: clamp(240px, 38vw, 520px);
-        overflow: hidden;
+        aspect-ratio: auto;
+        height: clamp(210px, 58vw, 290px);
+        min-height: 0;
       }
-      .hero-banner > img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-      }
-      .hero-caption {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        box-sizing: border-box;
-        padding: clamp(14px, 3vw, 30px);
-        background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
-        color: #fff;
-      }
-      .hero-caption h3 {
-        margin: 0 0 8px;
-        font-size: clamp(20px, 3vw, 36px);
-        line-height: 1.2;
-      }
-      .hero-caption p {
-        margin: 0;
-        max-width: 650px;
-        font-size: clamp(13px, 1.5vw, 18px);
-        line-height: 1.45;
-      }
-      @media (max-width: 600px) {
-        .hero-banner {
-          height: 230px;
-          min-height: 0;
-        }
-        .hero-banner > img {
-          object-position: center center;
-        }
-        .hero-caption {
-          padding: 14px 16px;
-        }
-        .hero-caption h3 {
-          font-size: 20px;
-        }
-        .hero-caption p {
-          font-size: 13px;
-        }
-      }
-      @media (max-width: 360px) {
-        .hero-banner { height: 200px; }
-        .hero-caption h3 { font-size: 18px; }
-        .hero-caption p { font-size: 12px; }
-      }
-    </style>
+      .hero-banner > img { object-position: center; }
+      .hero-caption { padding: 15px 16px; }
+      .hero-caption h2 { font-size: 21px; }
+      .hero-caption p { font-size: 13px; line-height: 1.4; }
+      .catalog-section { padding-block: 34px; }
+      .catalog-header { margin-bottom: 24px; text-align: left; }
+      .catalog-header h2 { font-size: 29px; }
+      .catalog-header p { font-size: 15px; }
+      .product-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .product-card { border-radius: 13px; }
+      .product-image-wrap { aspect-ratio: 4 / 3; }
+      .product-details { padding: 18px; }
+      .product-title { font-size: 25px; }
+      .product-details h4 { font-size: 16px; }
+      .product-description { font-size: 15px; }
+      .feature-list { font-size: 14px; }
+      .order-button { min-height: 50px; font-size: 15px; }
+      .card-footer { align-items: center; }
+      .btn-inquire { flex: 0 0 auto; }
+    }
 
+    @media (max-width: 360px) {
+      .site-shell { padding-inline: 10px; }
+      .logo-container h1 { font-size: 18px; }
+      .catalog-header h2 { font-size: 26px; }
+      .product-title { font-size: 22px; }
+      .card-footer { align-items: stretch; flex-direction: column; }
+      .btn-inquire { width: 100%; }
+      .whatsapp-float { width: 52px; height: 52px; font-size: 27px; }
+    }
+  </style>
 </head>
+
 <body>
-
-    <!-- Preloader -->
-    <div id="preloader">
-        <div class="preloader-content">
-            <div class="spinner-container">
-                <div class="spinner"></div>
-                <img src="asset/logo.png" alt="Logo" class="preloader-logo">
-            </div>
-            <h2>Praveen Entreprises</h2>
-            <p>Loading stove ...</p>
-        </div>
+  <div class="ticker-wrap" aria-label="Announcements">
+    <div class="ticker">
+      <div class="ticker__item">Save Energy ⚡ &amp; Money 💰 with Disruptive, Green Technology!</div>
+      <div class="ticker__item">💡 Shop Innovative, 🌎 Eco-Friendly Products.</div>
+      <div class="ticker__item">Save Energy ⚡ &amp; Money 💰 with Disruptive, Green Technology!</div>
+      <div class="ticker__item">💡 Shop Innovative, 🌎 Eco-Friendly Products.</div>
     </div>
+  </div>
 
-    <!-- Announcement Bar -->
-    <div class="ticker-wrap">
-        <div class="ticker">
-            <div class="ticker__item">Save Energy ⚡ &amp; Money 💰 with Disruptive, Green Technology!</div>
-            <div class="ticker__item">💡 Shop Innovative, 🌎 Eco-Friendly Products.</div>
-            <div class="ticker__item">Save Energy ⚡ &amp; Money 💰 with Disruptive, Green Technology!</div>
-            <div class="ticker__item">💡 Shop Innovative, 🌎 Eco-Friendly Products.</div>
-        </div>
+  <header class="main-header">
+    <div class="site-shell header-inner">
+      <div class="logo-container">
+        <img src="asset/logo.png" alt="Praveen Entreprises logo" class="logo-img">
+        <h1>Praveen Entreprises</h1>
+      </div>
+      <nav class="social-icons" aria-label="Social media">
+        <!-- Replace # with your actual social profile URLs -->
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/918072940144" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Header Section -->
-    <header class="main-header">
-        <div class="logo-container">
-            <img src="asset/logo.png" alt="Praveen Entreprises Logo" class="logo-img">
-            <h1>Praveen Entreprises</h1>
-        </div>
-
-        <div class="social-icons">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="YouTube" class="yt-colored"><i class="fab fa-youtube"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        </div>
-    </header>
-
-    <!-- Stretched Poster Hero Section -->
-    <div class="hero-banner">
-        <img src="asset/img1.jpg" alt="Disruptive Green Technology Banner">
-        <div class="hero-caption">
-            <h3>Disruptive Green Technology</h3>
-            <p>Innovative energy-saving solutions for modern households and businesses.</p>
-        </div>
-    </div>
-
-    <!-- Catalog Section -->
-    <section class="catalog-section">
-        <div class="catalog-header">
-            <h2>Commercial &amp; Home Stove Collection</h2>
-            <p>Disruptive green technology designed for high efficiency, durability, and low emissions.</p>
-        </div>
-
-        <div class="product-grid">
-
-            <!-- Product 1 -->
-            <div class="product-card">
-                <div class="product-image-wrap">
-                    <span class="badge">sale</span>
-                    <img src="asset/img7.jpg" alt="Commercial Rocket Stove">
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title">Standing Rocket Stove</h3>
-                    <h4>Size: "15 X 30 Inches"</h4>
-                    <p class="product-description">Heavy-duty commercial stove built for large-scale cooking, canteens, and catering services.</p>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> Advanced combustion chamber</li>
-                        <li><i class="fas fa-check"></i> Multi-fuel (Pellets, Chips, Small logs)</li>
-                        <li><i class="fas fa-check"></i> Front-feed air management tray</li>
-                        <li><i class="fas fa-check"></i> Heavy-duty cast iron cooktop</li>
-                    </ul>
-   <a href="https://wa.me/918072940144?text=Hello%2C%20I%20would%20like%20to%20order%20the%20Standing%20Rocket%20Stove%20(15%20X%2030%20Inches)%20priced%20at%20%E2%82%B920%2C000."
-   target="_blank" rel="noopener noreferrer" 
-   style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #25D366; color: #ffffff; padding: 10px 20px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; text-decoration: none; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
-  <!-- WhatsApp Icon (SVG) -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.067-.315-.099-.448.099-.133.197-.513.646-.629.778-.117.132-.233.148-.43.05-.197-.099-.832-.307-1.586-.98-.588-.524-.986-1.172-1.102-1.37-.116-.198-.012-.305.086-.403.088-.088.197-.233.296-.349.098-.116.132-.197.197-.329.066-.133.033-.249-.017-.349-.05-.099-.448-1.079-.614-1.478-.162-.389-.327-.336-.448-.342-.116-.006-.249-.007-.382-.007-.133 0-.349.05-.532.249-.182.198-.698.683-.698 1.666 0 .982.715 1.932.815 2.065.099.133 1.408 2.15 3.41 3.015.476.206.848.328 1.138.42.478.152.913.13 1.257.079.384-.058 1.17-.478 1.335-.94.165-.462.165-.858.116-.94-.049-.082-.182-.132-.379-.23z"/>
-  </svg>
-  Order on WhatsApp
-</a>
-                    <div class="card-footer">
-                        <span class="price">₹ 20,000/-</span>
-                        <a href="mailto:praveenrajan1153@gmail.com?subject=Product%20Enquiry" class="btn-inquire"><i class="fas fa-envelope"></i> Inquire</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 2 -->
-            <div class="product-card">
-                <div class="product-image-wrap">
-                    <span class="badge">Eco Friendly</span>
-                    <img src="asset/img6.jpg" alt="Smokeless Eco Stove">
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title">Oil Stove</h3>
-                    <h4>Size: 12 X 12 Inches</h4>
-                    <p class="product-description">Compact, highly portable biomass stove designed to deliver maximum heat with minimal smoke.</p>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> Up to 60% fuel savings</li>
-                        <li><i class="fas fa-check"></i> Near zero-smoke combustion</li>
-                        <li><i class="fas fa-check"></i> Lightweight &amp; portable frame</li>
-                        <li><i class="fas fa-check"></i> Heat-resistant handles</li>
-                    </ul>
-                      <a href="https://wa.me/918072940144?text=Hi%20Praveen%20Entreprises%2C%20I%20would%20like%20to%20enquire%20about%20the%20Oil%20Stove%20(12x12%20Inches)."
-   target="_blank" rel="noopener noreferrer" 
-   style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #25D366; color: #ffffff; padding: 10px 20px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; text-decoration: none; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
-  <!-- WhatsApp Icon (SVG) -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.067-.315-.099-.448.099-.133.197-.513.646-.629.778-.117.132-.233.148-.43.05-.197-.099-.832-.307-1.586-.98-.588-.524-.986-1.172-1.102-1.37-.116-.198-.012-.305.086-.403.088-.088.197-.233.296-.349.098-.116.132-.197.197-.329.066-.133.033-.249-.017-.349-.05-.099-.448-1.079-.614-1.478-.162-.389-.327-.336-.448-.342-.116-.006-.249-.007-.382-.007-.133 0-.349.05-.532.249-.182.198-.698.683-.698 1.666 0 .982.715 1.932.815 2.065.099.133 1.408 2.15 3.41 3.015.476.206.848.328 1.138.42.478.152.913.13 1.257.079.384-.058 1.17-.478 1.335-.94.165-.462.165-.858.116-.94-.049-.082-.182-.132-.379-.23z"/>
-  </svg>
-  Order on WhatsApp
-</a>
-  <div class="card-footer">
-                        <span class="price">₹ 10,000</span>
-                        <a href="mailto:praveenrajan1153@gmail.com?subject=Product%20Enquiry" class="btn-inquire"><i class="fas fa-envelope"></i> Inquire</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 3 -->
-            <div class="product-card">
-                <div class="product-image-wrap">
-                    <span class="badge">Heavy Duty</span>
-                    <img src="asset/img9.jpg" alt="Dual Burner Biomass Stove">
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title"> Rocket stove </h3>
-                    <h4>Size : 18 X 18 Inches</h4>
-                    <p class="product-description">Dual-burner setup powered by eco-friendly biomass for high-volume kitchen performance.</p>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> Independent airflow controls</li>
-                        <li><i class="fas fa-check"></i> Sturdy quad-leg balance design</li>
-                        <li><i class="fas fa-check"></i> Heavy load vessel support</li>
-                        <li><i class="fas fa-check"></i> Ultra-low carbon emissions</li>
-                    </ul>
-                       <a href="https://wa.me/918072940144?text=Hi%20Praveen%20Entreprises%2C%20I%20would%20like%20to%20enquire%20about%20the%20Rocket%20Stove%20%2818%20X%2018%20Inches%29%20priced%20at%20%E2%82%B920%2C000." 
-   target="_blank" rel="noopener noreferrer" 
-   style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #25D366; color: #ffffff; padding: 10px 20px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; text-decoration: none; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
-  <!-- WhatsApp Icon (SVG) -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.067-.315-.099-.448.099-.133.197-.513.646-.629.778-.117.132-.233.148-.43.05-.197-.099-.832-.307-1.586-.98-.588-.524-.986-1.172-1.102-1.37-.116-.198-.012-.305.086-.403.088-.088.197-.233.296-.349.098-.116.132-.197.197-.329.066-.133.033-.249-.017-.349-.05-.099-.448-1.079-.614-1.478-.162-.389-.327-.336-.448-.342-.116-.006-.249-.007-.382-.007-.133 0-.349.05-.532.249-.182.198-.698.683-.698 1.666 0 .982.715 1.932.815 2.065.099.133 1.408 2.15 3.41 3.015.476.206.848.328 1.138.42.478.152.913.13 1.257.079.384-.058 1.17-.478 1.335-.94.165-.462.165-.858.116-.94-.049-.082-.182-.132-.379-.23z"/>
-  </svg>
-  Order on WhatsApp
-</a>
-                    <div class="card-footer">
-                        <span class="price">₹20,000</span>
-                        <a href="mailto:praveenrajan1153@gmail.com?subject=Product%20Enquiry" class="btn-inquire"><i class="fas fa-envelope"></i> Inquire</a>
-                    </div>
-                </div>
-            </div>
-  <!-- Product 1 -->
-            <div class="product-card">
-                <div class="product-image-wrap">
-                    <span class="badge">sale</span>
-                    <img src="asset/img4.jpg" alt="Commercial Rocket Stove">
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title">Ultimate Biomass Rocket Stove</h3>
-                    <h4>Size: "18 X 20 Inches"</h4>
-                    <p class="product-description">Heavy-duty commercial stove built for large-scale cooking, canteens, and catering services.</p>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> Advanced combustion chamber</li>
-                        <li><i class="fas fa-check"></i> Multi-fuel (Pellets, Chips, Small logs)</li>
-                        <li><i class="fas fa-check"></i> Front-feed air management tray</li>
-                        <li><i class="fas fa-check"></i> Heavy-duty cast iron cooktop</li>
-                    </ul>
-                       <a href="https://wa.me/918072940144?text=Hi%20Praveen%20Entreprises%2C%20I%20would%20like%20to%20enquire%20about%20the%20Rocket%20Stove%20%2818%20X%2018%20Inches%29%20priced%20at%20%E2%82%B920%2C000." 
-   target="_blank" rel="noopener noreferrer" 
-   style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #25D366; color: #ffffff; padding: 10px 20px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; text-decoration: none; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
-  <!-- WhatsApp Icon (SVG) -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.067-.315-.099-.448.099-.133.197-.513.646-.629.778-.117.132-.233.148-.43.05-.197-.099-.832-.307-1.586-.98-.588-.524-.986-1.172-1.102-1.37-.116-.198-.012-.305.086-.403.088-.088.197-.233.296-.349.098-.116.132-.197.197-.329.066-.133.033-.249-.017-.349-.05-.099-.448-1.079-.614-1.478-.162-.389-.327-.336-.448-.342-.116-.006-.249-.007-.382-.007-.133 0-.349.05-.532.249-.182.198-.698.683-.698 1.666 0 .982.715 1.932.815 2.065.099.133 1.408 2.15 3.41 3.015.476.206.848.328 1.138.42.478.152.913.13 1.257.079.384-.058 1.17-.478 1.335-.94.165-.462.165-.858.116-.94-.049-.082-.182-.132-.379-.23z"/>
-  </svg>
-  Order on WhatsApp
-</a>
-                    <div class="card-footer">
-                        <span class="price">₹ 25,500</span>
-                        <a href="mailto:praveenrajan1153@gmail.com?subject=Product%20Enquiry" class="btn-inquire"><i class="fas fa-envelope"></i> Inquire</a>
-                    </div>
-                </div>
-            </div>
-  <!-- Product 1 -->
-            <div class="product-card">
-                <div class="product-image-wrap">
-                    <span class="badge">sale</span>
-                    <img src="asset/img5.jpg" alt="Commercial Rocket Stove">
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title">Ultimate Biomass Rocket Stove</h3>
-                    <h4>Size: "24 X 24 Inches"</h4>
-                    <p class="product-description">Heavy-duty commercial stove built for large-scale cooking, canteens, and catering services.</p>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> Advanced combustion chamber</li>
-                        <li><i class="fas fa-check"></i> Multi-fuel (Pellets, Chips, Small logs)</li>
-                        <li><i class="fas fa-check"></i> Front-feed air management tray</li>
-                        <li><i class="fas fa-check"></i> Heavy-duty cast iron cooktop</li>
-                    </ul>
-                    <a href="https://wa.me/918072940144?text=Hi%20Praveen%20Entreprises%2C%20I%20would%20like%20to%20enquire%20about%20the%20Rocket%20Stove%20%2818%20X%2018%20Inches%29%20priced%20at%20%E2%82%B920%2C000." 
-   target="_blank" rel="noopener noreferrer" 
-   style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #25D366; color: #ffffff; padding: 10px 20px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; text-decoration: none; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
-  <!-- WhatsApp Icon (SVG) -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.067-.315-.099-.448.099-.133.197-.513.646-.629.778-.117.132-.233.148-.43.05-.197-.099-.832-.307-1.586-.98-.588-.524-.986-1.172-1.102-1.37-.116-.198-.012-.305.086-.403.088-.088.197-.233.296-.349.098-.116.132-.197.197-.329.066-.133.033-.249-.017-.349-.05-.099-.448-1.079-.614-1.478-.162-.389-.327-.336-.448-.342-.116-.006-.249-.007-.382-.007-.133 0-.349.05-.532.249-.182.198-.698.683-.698 1.666 0 .982.715 1.932.815 2.065.099.133 1.408 2.15 3.41 3.015.476.206.848.328 1.138.42.478.152.913.13 1.257.079.384-.058 1.17-.478 1.335-.94.165-.462.165-.858.116-.94-.049-.082-.182-.132-.379-.23z"/>
-  </svg>
-  Order on WhatsApp
-</a>
-                    <div class="card-footer">
-                        <span class="price">₹25,000</span>
-                        <a href="mailto:praveenrajan1153@gmail.com?subject=Product%20Enquiry" class="btn-inquire"><i class="fas fa-envelope"></i> Inquire</a>
-                    </div>
-                </div>
-            </div>
-  <!-- Product 1 -->
-            <div class="product-card">
-                <div class="product-image-wrap">
-                    <span class="badge">sale</span>
-                    <img src="asset/img8.jpg" alt="Commercial Rocket Stove">
-                </div>
-                <div class="product-details">
-                    <h3 class="product-title">Ultimate Biomass Rocket Stove</h3>
-                    <h4>Size: "20 X 20Inches"</h4>
-                    <p class="product-description">Heavy-duty commercial stove built for large-scale cooking, canteens, and catering services.</p>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> Advanced combustion chamber</li>
-                        <li><i class="fas fa-check"></i> Multi-fuel (Pellets, Chips, Small logs)</li>
-                        <li><i class="fas fa-check"></i> Front-feed air management tray</li>
-                        <li><i class="fas fa-check"></i> Heavy-duty cast iron cooktop</li>
-                    </ul>
-                    <a href="https://wa.me/918072940144?text=Hi,%20I%20would%20like%20to%20order%20the%20Ultimate%20Biomass%20Rocket%20Stove%20(20%20X%2020%20Inches)%20priced%20at%20%E2%82%B912,499." 
-   target="_blank" rel="noopener noreferrer" 
-   style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #25D366; color: #ffffff; padding: 10px 20px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; text-decoration: none; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
-  <!-- WhatsApp Icon (SVG) -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.067-.315-.099-.448.099-.133.197-.513.646-.629.778-.117.132-.233.148-.43.05-.197-.099-.832-.307-1.586-.98-.588-.524-.986-1.172-1.102-1.37-.116-.198-.012-.305.086-.403.088-.088.197-.233.296-.349.098-.116.132-.197.197-.329.066-.133.033-.249-.017-.349-.05-.099-.448-1.079-.614-1.478-.162-.389-.327-.336-.448-.342-.116-.006-.249-.007-.382-.007-.133 0-.349.05-.532.249-.182.198-.698.683-.698 1.666 0 .982.715 1.932.815 2.065.099.133 1.408 2.15 3.41 3.015.476.206.848.328 1.138.42.478.152.913.13 1.257.079.384-.058 1.17-.478 1.335-.94.165-.462.165-.858.116-.94-.049-.082-.182-.132-.379-.23z"/>
-  </svg>
-  Order on WhatsApp
-</a>
-                    <div class="card-footer">
-                        <span class="price">₹12,499</span>
-                        <a href="mailto:praveenrajan1153@gmail.com?subject=Product%20Enquiry" class="btn-inquire"><i class="fas fa-envelope"></i> Inquire</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+  <main>
+    <section class="hero-banner" aria-label="Green technology">
+      <img src="asset/img1.jpg" alt="Praveen Entreprises green technology products">
+      <div class="hero-caption">
+        <h2>Disruptive Green Technology</h2>
+        <p>Innovative energy-saving solutions for modern households and businesses.</p>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="footer-container">
-            <div class="footer-col">
-                <h3 class="footer-brand">Praveen Entreprises</h3>
-                <p class="footer-about">
-                    Pioneering disruptive, green technology to bring high-efficiency, eco-friendly energy solutions to households and businesses.
-                </p>
+    <section class="catalog-section site-shell">
+      <div class="catalog-header">
+        <h2>Commercial &amp; Home Stove Collection</h2>
+        <p>Disruptive green technology designed for high efficiency, durability, and low emissions.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image-wrap">
+            <span class="badge">Sale</span>
+            <img src="asset/img7.jpg" alt="Standing Rocket Stove" loading="lazy">
+          </div>
+          <div class="product-details">
+            <h3 class="product-title">Standing Rocket Stove</h3>
+            <h4>Size: 15 × 30 Inches</h4>
+            <p class="product-description">Heavy-duty commercial stove built for large-scale cooking, canteens, and catering services.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i>Advanced combustion chamber</li>
+              <li><i class="fas fa-check"></i>Multi-fuel: pellets, chips and small logs</li>
+              <li><i class="fas fa-check"></i>Front-feed air management tray</li>
+              <li><i class="fas fa-check"></i>Heavy-duty cast iron cooktop</li>
+            </ul>
+            <a class="order-button" href="https://wa.me/918072940144?text=Hello%2C%20I%20would%20like%20to%20order%20the%20Standing%20Rocket%20Stove%20(15%20X%2030%20Inches)%20priced%20at%20%E2%82%B920%2C000." target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-whatsapp"></i>Order on WhatsApp
+            </a>
+            <div class="card-footer">
+              <span class="price">₹20,000</span>
+              <a class="btn-inquire" href="mailto:praveenrajan1153@gmail.com?subject=Standing%20Rocket%20Stove%20Enquiry"><i class="fas fa-envelope"></i> Inquire</a>
             </div>
+          </div>
+        </article>
 
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <ul class="footer-links">
-                    <li><a href="#">Home</a></li>
-                    <li><a href="about us.html">About Us</a></li>
-                    <li><a href="stove66.html">Stove Catalogue</a></li>
-                    <li><a href="green.html">Green Technology</a></li>
-                    <li><a href="contact us.html">Contact Us</a></li>
-                </ul>
+        <article class="product-card">
+          <div class="product-image-wrap">
+            <span class="badge">Eco Friendly</span>
+            <img src="asset/img6.jpg" alt="Oil Stove" loading="lazy">
+          </div>
+          <div class="product-details">
+            <h3 class="product-title">Oil Stove</h3>
+            <h4>Size: 12 × 12 Inches</h4>
+            <p class="product-description">Compact, highly portable biomass stove designed to deliver maximum heat with minimal smoke.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i>Up to 60% fuel savings</li>
+              <li><i class="fas fa-check"></i>Near-zero-smoke combustion</li>
+              <li><i class="fas fa-check"></i>Lightweight and portable frame</li>
+              <li><i class="fas fa-check"></i>Heat-resistant handles</li>
+            </ul>
+            <a class="order-button" href="https://wa.me/918072940144?text=Hi%20Praveen%20Entreprises%2C%20I%20would%20like%20to%20enquire%20about%20the%20Oil%20Stove%20(12x12%20Inches)." target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-whatsapp"></i>Order on WhatsApp
+            </a>
+            <div class="card-footer">
+              <span class="price">₹10,000</span>
+              <a class="btn-inquire" href="mailto:praveenrajan1153@gmail.com?subject=Oil%20Stove%20Enquiry"><i class="fas fa-envelope"></i> Inquire</a>
             </div>
+          </div>
+        </article>
 
-            <div class="footer-col">
-                <h4>Contact Info</h4>
-                <ul class="footer-contact">
-                    <li><i class="fas fa-map-marker-alt"></i> 103A/11 kumaran Nager 4th Street Tondiarpet Chennai - 600081</li>
-                    <li><i class="fas fa-envelope"></i> praveenrajan1153@gmail.com</li>
-                    <li><i class="fas fa-phone-alt"></i> +918072940144</li>
-                </ul>
+        <article class="product-card">
+          <div class="product-image-wrap">
+            <span class="badge">Heavy Duty</span>
+            <img src="asset/img9.jpg" alt="Rocket Stove" loading="lazy">
+          </div>
+          <div class="product-details">
+            <h3 class="product-title">Rocket Stove</h3>
+            <h4>Size: 18 × 18 Inches</h4>
+            <p class="product-description">Heavy-duty biomass stove designed for high-volume kitchen performance.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i>Independent airflow controls</li>
+              <li><i class="fas fa-check"></i>Sturdy quad-leg balance design</li>
+              <li><i class="fas fa-check"></i>Heavy-load vessel support</li>
+              <li><i class="fas fa-check"></i>Low-emission combustion design</li>
+            </ul>
+            <a class="order-button" href="https://wa.me/918072940144?text=Hi%20Praveen%20Entreprises%2C%20I%20would%20like%20to%20enquire%20about%20the%20Rocket%20Stove%20(18%20X%2018%20Inches)." target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-whatsapp"></i>Order on WhatsApp
+            </a>
+            <div class="card-footer">
+              <span class="price">₹20,000</span>
+              <a class="btn-inquire" href="mailto:praveenrajan1153@gmail.com?subject=Rocket%20Stove%20Enquiry"><i class="fas fa-envelope"></i> Inquire</a>
             </div>
+          </div>
+        </article>
 
-            <div class="footer-col">
-                <h4>Follow Us</h4>
-                <p class="social-intro">Stay connected on our social channels:</p>
-                <div class="footer-social-icons">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="YouTube" class="yt-icon"><i class="fab fa-youtube"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                </div>
+        <article class="product-card">
+          <div class="product-image-wrap">
+            <span class="badge">Sale</span>
+            <img src="asset/img4.jpg" alt="Ultimate Biomass Rocket Stove 18 by 20 inches" loading="lazy">
+          </div>
+          <div class="product-details">
+            <h3 class="product-title">Ultimate Biomass Rocket Stove</h3>
+            <h4>Size: 18 × 20 Inches</h4>
+            <p class="product-description">Heavy-duty commercial stove built for large-scale cooking, canteens, and catering services.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i>Advanced combustion chamber</li>
+              <li><i class="fas fa-check"></i>Multi-fuel: pellets, chips and small logs</li>
+              <li><i class="fas fa-check"></i>Front-feed air management tray</li>
+              <li><i class="fas fa-check"></i>Heavy-duty cast iron cooktop</li>
+            </ul>
+            <a class="order-button" href="https://wa.me/918072940144?text=Hi%20Praveen%20Entreprises%2C%20I%20am%20interested%20in%20the%20Ultimate%20Biomass%20Rocket%20Stove%20(18%20X%2020%20Inches)%20priced%20at%20%E2%82%B925%2C500." target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-whatsapp"></i>Order on WhatsApp
+            </a>
+            <div class="card-footer">
+              <span class="price">₹25,500</span>
+              <a class="btn-inquire" href="mailto:praveenrajan1153@gmail.com?subject=Ultimate%20Biomass%20Rocket%20Stove%20Enquiry"><i class="fas fa-envelope"></i> Inquire</a>
             </div>
-        </div>
+          </div>
+        </article>
 
-        <div class="footer-bottom">
-            <p>&copy; 2026 Praveen Entreprises. All Rights Reserved. Designed for a Green Future.</p>
-        </div>
-    </footer>
+        <article class="product-card">
+          <div class="product-image-wrap">
+            <span class="badge">Sale</span>
+            <img src="asset/img5.jpg" alt="Ultimate Biomass Rocket Stove 24 by 24 inches" loading="lazy">
+          </div>
+          <div class="product-details">
+            <h3 class="product-title">Ultimate Biomass Rocket Stove</h3>
+            <h4>Size: 24 × 24 Inches</h4>
+            <p class="product-description">Heavy-duty commercial stove built for large-scale cooking, canteens, and catering services.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i>Advanced combustion chamber</li>
+              <li><i class="fas fa-check"></i>Multi-fuel: pellets, chips and small logs</li>
+              <li><i class="fas fa-check"></i>Front-feed air management tray</li>
+              <li><i class="fas fa-check"></i>Heavy-duty cast iron cooktop</li>
+            </ul>
+            <a class="order-button" href="https://wa.me/918072940144?text=Hi%20Praveen%20Entreprises%2C%20I%20am%20interested%20in%20the%20Ultimate%20Biomass%20Rocket%20Stove%20(24%20X%2024%20Inches)." target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-whatsapp"></i>Order on WhatsApp
+            </a>
+            <div class="card-footer">
+              <span class="price">Price on enquiry</span>
+              <a class="btn-inquire" href="mailto:praveenrajan1153@gmail.com?subject=Ultimate%20Biomass%20Rocket%20Stove%2024x24%20Enquiry"><i class="fas fa-envelope"></i> Inquire</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <!-- Floating Buttons -->
-    <div class="floating-buttons">
-        <a href="https://wa.me/918072940144" class="float-btn whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.124.553 4.197 1.603 6.018L0 24l6.108-1.602a11.982 11.982 0 005.923 1.564h.005c6.646 0 12.031-5.385 12.031-12.031C24.067 5.385 18.677 0 12.031 0zm0 22.022h-.004a9.934 9.934 0 01-5.068-1.39l-.364-.216-3.766.988.1005-3.673-.238-.379a9.957 9.957 0 01-1.528-5.321c0-5.496 4.471-9.967 9.967-9.967 5.496 0 9.968 4.471 9.968 9.967 0 5.496-4.472 9.968-9.968 9.968z"/>
-            </svg>
-        </a>
+    <section class="contact-strip">
+      <div class="site-shell">
+        <h2>Contact Praveen Entreprises</h2>
+        <p>Call / WhatsApp: <a href="tel:+918072940144">80729 40144</a></p>
+        <p>Email: <a href="mailto:praveenrajan1153@gmail.com">praveenrajan1153@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
 
-        <a href="tel:+918072940144" class="float-btn call-btn" aria-label="Call Us">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-            </svg>
-        </a>
-    </div>
+  <footer class="copyright">
+    © <span id="year"></span> Praveen Entreprises. All rights reserved.
+  </footer>
 
-    <!-- Script to dismiss Preloader -->
-    <script>
-        window.addEventListener('load', function() {
-            const preloader = document.getElementById('preloader');
-            if (preloader) {
-                preloader.classList.add('preloader-hidden');
-            }
-        });
-    </script>
+  <a class="whatsapp-float" href="https://wa.me/918072940144" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
